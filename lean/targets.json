@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050141-6149-BajnokBersonJustPerfectRestrictedBasesQuestionEleven",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a finite abelian group $G$, integers $s\\ge 2$ and $m\\ge 2s+2$, and a subset $A\\subseteq G$ with $|A|=m$ such that every $g\\in G$ is the sum of the elements of exactly one subset $T\\subseteq A$ with $|T|\\le s$?",
+          "title": "Large perfect restricted bases in finite abelian groups",
+          "value": "The question asks whether unique bounded subset sums can cover a finite abelian group when the basis size is at least two more than twice the summand bound."
+        },
+        "zh": {
+          "statement": "是否存在有限阿贝尔群 $G$、满足 $s\\ge 2$ 且 $m\\ge 2s+2$ 的整数 $s,m$，以及满足 $|A|=m$ 的子集 $A\\subseteq G$，使得对每个 $g\\in G$，有且仅有一个满足 $|T|\\le s$ 的子集 $T\\subseteq A$，其所有元素之和为 $g$？",
+          "title": "有限阿贝尔群中的大完美限制基",
+          "value": "该问题考察当基的大小至少比求和项数上限的两倍多二时，能否用受限子集和唯一表示有限阿贝尔群中的每个元素。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Béla Bajnok",
+          "Connor Berson",
+          "Hoang Anh Just"
+        ],
+        "locator": "Section Four, Question Eleven, page nine of the preprint. The introduction on pages one and two gives the group convention and the definition.",
+        "path": "README.md",
+        "prior_credit": "Béla Bajnok, Connor Berson, and Hoang Anh Just posed the question. The TrureTuring team supplied the formal Golay quotient construction.",
+        "revision": "7e7463d6bc01e69f299122d52812c557563ebb7f",
+        "sha256": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490"
+      },
+      "state": "preparing",
+      "target_digest": "fdfff212ddb85d47c41c2e98ad48741a289067c969d8b44709323f7cd0b73593"
+    }
+  }
 }
