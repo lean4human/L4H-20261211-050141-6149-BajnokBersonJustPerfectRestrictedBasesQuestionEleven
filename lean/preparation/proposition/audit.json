@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group may be cyclic or noncyclic. The one-element group cannot meet the imposed basis cardinality.",
+      "clause": "finite-additive-abelian-group",
+      "conclusion": "The chosen group is the group in which the unique bounded sums must cover every element.",
+      "definitions": "Finite asserts that the carrier is finite. The local additive commutative group instance supplies the operation, identity and commutativity.",
+      "dependencies": "Mathlib supplies Finite and AddCommGroup. The proposition does not require a chosen enumeration of the carrier.",
+      "hypotheses": "The manuscript specifies additive notation in its assumptions. Finiteness and commutativity apply to the same carrier used by all subsequent binders.",
+      "nonvacuity": "Every group has a zero element, so the universal representation condition has a case to check.",
+      "quantifiers": "The proposition existentially chooses one group carrier and its group structure before choosing the parameters and the basis.",
+      "scope_and_credit": "The additive finite abelian group convention comes from the first page of the joint paper and governs the eleventh question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound allows equality and retains the summand limit of two. Theorem Three rules out witnesses at that limit and does not impose a further premise.",
+      "clause": "parameter-range",
+      "conclusion": "The required basis is larger than the constructions of size twice the summand limit plus one discussed immediately before the question.",
+      "definitions": "The natural number summand bound and basis size express the integer parameters because the inequalities force both integers to be positive.",
+      "dependencies": "The inequalities are ordinary arithmetic on natural numbers and use no theorem about the existence of bases.",
+      "hypotheses": "The lower bound on the summand limit expresses the contextual nontrivial range. The separate basis size bound is inclusive at twice the limit plus two.",
+      "nonvacuity": "The allowed numerical range is nonempty, as shown by the summand limit three and basis size twenty-three.",
+      "quantifiers": "The two size parameters are chosen existentially along with the group. The basis is then chosen at those parameters.",
+      "scope_and_credit": "Question Eleven prints the size bound on page nine. The introduction on pages one and two separates the trivial limit of one and directs the reader to Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter bounds exclude the empty basis and the one-element basis. The finite-set cardinality prevents repetitions from inflating the size.",
+      "clause": "basis-is-a-subset-of-prescribed-size",
+      "conclusion": "The proof must supply a basis of the prescribed size that also satisfies the universal representation condition.",
+      "definitions": "A finite set of elements of the group is precisely a subset of a finite group. Its cardinality counts distinct elements.",
+      "dependencies": "Mathlib finite sets and finite-set cardinality express this obligation directly on the group carrier.",
+      "hypotheses": "The basis has exactly the selected size. Membership in a finite set of group elements enforces that it is a subset of the chosen group.",
+      "nonvacuity": "The cardinality constraint is imposed as a conjunct and must be proved for the same basis used for representations.",
+      "quantifiers": "One basis is chosen after the group and the two parameters and serves every element of the group.",
+      "scope_and_credit": "The basis of size specified on page nine uses the subset definition in Section One of the joint paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is at most the summand limit and allows smaller sizes, including zero. The order of summands does not distinguish representations.",
+      "clause": "unique-bounded-subset-sums",
+      "conclusion": "Existence of a representing subset gives coverage. Uniqueness applies to the complete subset predicate and rules out every other qualifying subset.",
+      "definitions": "The three conjuncts express membership in the basis, the maximum number of distinct terms, and equality of their additive sum with the group element.",
+      "dependencies": "Mathlib supplies finite subsets and their sums, and unique existence is applied to their conjunction in the frozen target.",
+      "hypotheses": "The competing subsets all lie in the same basis and satisfy the same inclusive cardinality bound and sum equation.",
+      "nonvacuity": "This condition requires a representing subset for every group element and cannot be discharged by injection of the subset-sum map alone.",
+      "quantifiers": "For every element of the chosen group there exists exactly one qualifying finite subset of the single chosen basis.",
+      "scope_and_credit": "The restricted-basis paragraph on page two supplies existence and uniqueness up to order. The exactly-sized representations in Question Twelve are a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Subsets of size zero and of size equal to the bound are both allowed. An alternative ordering of a subset is the same representation.",
+      "clause": "empty-sum-and-unordered-distinct-terms",
+      "conclusion": "Zero has the empty representation, and uniqueness excludes any additional representation of zero.",
+      "definitions": "The empty finite sum is the additive identity. A finite set gives one summand per member without an ordering.",
+      "dependencies": "Finite-set cardinality and the Mathlib finite sum supply the empty and singleton conventions and remove ordering dependence.",
+      "hypotheses": "The additive group structure provides zero and a commutative sum. The empty subset lies in every basis and meets the size bound.",
+      "nonvacuity": "The empty subset always gives a valid candidate for zero. Each nonzero element still requires an actual representing subset.",
+      "quantifiers": "The empty subset is among the candidates in the unique existence quantifier for zero, alongside any other subset of allowable size.",
+      "scope_and_credit": "Section One counts sums of zero terms and defines restricted sums using pairwise distinct terms, with uniqueness up to order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "844f15987ab428cf2721e5890b9e84d56ae983a2a86bd82af3d48ec745cf8919",
+  "repository": "lean4human/L4H-20261211-050141-6149-BajnokBersonJustPerfectRestrictedBasesQuestionEleven",
+  "reviewer_operation": "site-review-rZuAhI4HxCJVOjCZkZD3tTGxj9Om8qD5RaYEi_Ujr8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four, page nine of the fixed preprint, independently poses the existence question with a basis size at least twice the summand limit plus two. Section One on pages one and two fixes the finite additive abelian group and defines the bounded, distinct, unordered representations. It settles the summand limit of one as trivial, then directs the reader to Section Four for the nontrivial range. The manuscript makes this contextual exclusion explicit while keeping the limit of two and the inclusive size bound. The Lean target chooses a single group, both size parameters and a basis, then requires a unique bounded subset sum for each group element, including zero via the empty subset. These clauses give the full contextual existence question.",
+  "source_digest": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490",
+  "target_id": "proposition"
+}
