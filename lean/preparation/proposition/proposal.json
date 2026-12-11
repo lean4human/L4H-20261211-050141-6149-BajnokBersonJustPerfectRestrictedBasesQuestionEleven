@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist a finite abelian group $G$",
+      "id": "finite-additive-abelian-group",
+      "lean_fragment": "∃ (G : Type) (groupStructure : AddCommGroup G) (_ : Finite G) (s m : ℕ),\n    letI : AddCommGroup G := groupStructure",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integers $s\\ge 2$ and $m\\ge 2s+2$",
+      "id": "parameter-range",
+      "lean_fragment": "2 ≤ s ∧ 2 * s + 2 ≤ m ∧\n      ∃ A : Finset G, A.card = m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a subset $A\\subseteq G$ with $|A|=m$",
+      "id": "basis-is-a-subset-of-prescribed-size",
+      "lean_fragment": "∃ A : Finset G, A.card = m ∧\n        ∀ g : G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that every $g\\in G$ is the sum of the elements of exactly one subset $T\\subseteq A$ with $|T|\\le s$?",
+      "id": "unique-bounded-subset-sums",
+      "lean_fragment": "∀ g : G, ∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ Finset.sum T (fun a => a) = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum of the empty subset is $0$. Representations are unordered, and each element of a subset is used once.",
+      "id": "empty-sum-and-unordered-distinct-terms",
+      "lean_fragment": "T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ Finset.sum T (fun a => a) = g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e7463d6bc01e69f299122d52812c557563ebb7f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for one finite abelian group and one basis for which every element has exactly one unordered representation using at most the permitted number of distinct basis elements. The empty subset represents zero.",
+      "credit": "Béla Bajnok, Connor Berson, and Hoang Anh Just posed Question Eleven in On Perfect Bases in Finite Abelian Groups. Trureturing supplies a formal affirmative witness from the quotient by the punctured binary Golay code.",
+      "motivation": "After constructing bases whose sizes are one more than twice the summand limit, the authors ask whether there is a perfect restricted basis of size at least two more than twice that limit in the nontrivial range.",
+      "statement": "Do there exist a finite abelian group $G$, integers $s\\ge 2$ and $m\\ge 2s+2$, and a subset $A\\subseteq G$ with $|A|=m$ such that every $g\\in G$ is the sum of the elements of exactly one subset $T\\subseteq A$ with $|T|\\le s$?",
+      "title": "Large perfect restricted bases in finite abelian groups"
+    },
+    "zh": {
+      "contribution": "冻结命题要求找到一个有限加法阿贝尔群及一个基，使每个群元素都能由基中不超过规定项数的互异元素唯一表示，表示不计次序，空子集表示零。",
+      "credit": "Béla Bajnok、Connor Berson 与 Hoang Anh Just 在《有限阿贝尔群中的完美基》中提出第十一问。Trureturing 给出了穿孔二元 Golay 码加法商群中的形式化肯定实例。",
+      "motivation": "作者构造了大小比求和项数上限的两倍多一的完美限制基，进而问在非平凡范围内，是否存在大小至少比该上限的两倍多二的完美限制基。",
+      "statement": "是否存在有限阿贝尔群 $G$、满足 $s\\ge 2$ 且 $m\\ge 2s+2$ 的整数 $s,m$，以及满足 $|A|=m$ 的子集 $A\\subseteq G$，使得对每个 $g\\in G$，有且仅有一个满足 $|T|\\le s$ 的子集 $T\\subseteq A$，其所有元素之和为 $g$？",
+      "title": "有限阿贝尔群中的大完美限制基"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050141-6149-BajnokBersonJustPerfectRestrictedBasesQuestionEleven",
+  "review_scope": {
+    "boundary_cases": "The introduction separately settles the summand limit of one via the nonzero elements. The limit of two remains in the target. The inclusive size bound and the zero-term representation are preserved.",
+    "correspondence": {
+      "conclusion": "The entire proposition asks for a single group and a single basis with the specified size and complete unique representation for every group element.",
+      "correspondence": "Finite and the local additive commutative group instance implement the group setting. Natural parameters implement the positive integers, and finite sets and unique existence implement the subset-sum predicate.",
+      "definitions": "Section One defines perfect restricted bases by unique sums of at most the permitted number of pairwise distinct terms, up to order. The sum of zero terms is zero.",
+      "hypotheses": "The carrier is a finite additive abelian group. The summand limit is at least two in the contextual nontrivial range, and the basis size is at least two more than twice that limit.",
+      "reviewer": "site-review-rZuAhI4HxCJVOjCZkZD3tTGxj9Om8qD5RaYEi_Ujr8U",
+      "scope": "The question is independently numbered and open in the cited original. The nearby questions concern other size ranges, a restriction to other groups, or sums of exactly a fixed number of terms.",
+      "source_statement": "Question Eleven in Section Four on page nine of the fixed preprint asks for existence with the stated lower bound on the basis size."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite types, finite sets, additive groups and sums. The separate proof citation supplies existence and is not an assumption of the target.",
+    "domains": "The group carrier ranges over finite types with an additive commutative group structure. The two parameters are natural numbers. Finite subsets suffice because the group is finite.",
+    "nonvacuity": "The frozen statement requires actual existential witnesses and total coverage with uniqueness. The separately credited Golay quotient supplies a witness with twenty-three basis elements and a summand limit of three.",
+    "preparer": "site-publication-7e7463d6bc01e69f299122d52812c557563ebb7f",
+    "reviewer": "site-review-rZuAhI4HxCJVOjCZkZD3tTGxj9Om8qD5RaYEi_Ujr8U",
+    "source_sha256": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490",
+    "target_digest": "fdfff212ddb85d47c41c2e98ad48741a289067c969d8b44709323f7cd0b73593"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Béla Bajnok",
+      "Connor Berson",
+      "Hoang Anh Just"
+    ],
+    "locator": "Section Four, Question Eleven, page nine of the preprint. The introduction on pages one and two gives the group convention and the definition.",
+    "path": "README.md",
+    "prior_credit": "Béla Bajnok, Connor Berson, and Hoang Anh Just posed the question. The TrureTuring team supplied the formal Golay quotient construction.",
+    "revision": "7e7463d6bc01e69f299122d52812c557563ebb7f",
+    "sha256": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490"
+  },
+  "source_digest": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490",
+  "sources": {
+    "README.md": {
+      "sha256": "0344417c2c0c61a5238cbe559e8ae5dda24d440ca5079dfe0991ea0dc30e5490"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type) (groupStructure : AddCommGroup G) (_ : Finite G) (s m : ℕ),\n    letI : AddCommGroup G := groupStructure\n    2 ≤ s ∧ 2 * s + 2 ≤ m ∧\n      ∃ A : Finset G, A.card = m ∧\n        ∀ g : G, ∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ Finset.sum T (fun a => a) = g\n",
+    "state": "preparing",
+    "target_digest": "fdfff212ddb85d47c41c2e98ad48741a289067c969d8b44709323f7cd0b73593"
+  },
+  "target_id": "proposition"
+}
